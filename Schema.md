@@ -12,7 +12,7 @@
 | updated_at      | datetime | not null                  |
 
 - index on `username, email, session_token, unique: true`
-- `User has many Songs`
+- has_many `:songs`,`:comments`,`:likes`,`:playlist`
 
 ### Songs
 | column name | data type | details                                |
@@ -22,15 +22,61 @@
 | artist_id   | integer   | not null, indexed, unique, foreign key |
 | description | text      | optional                               |
 | artist_name | string    | not null                               |
-| genre_id    | integer   | not null, indexed, unique, foreign key |
+| length      | float     | not null                               |
 | created_at  | datetime  | not null                               |
 | updated_at  | datetime  | not null                               |
 
 - index on `artist_id, genre_id, unique: true`
-- `artist_id belongs to User`
-- `genre_id belongs to Playlist`
-- `id belongs to User_id`
+- belongs_to `:artist_id`
 
-### Follows
+### Playlists
+| column name | data type | details                                  |
+|-------------|-----------|------------------------------------------|
+| id          | integer   | not null, primary key                    |
+| song_id     | integer   | not null, indexed, foreign key, unique   |
+| user_id     | integer   | not null, indexed, foreign key, unique   |
+| name        | string    | not null                                 |
+| created_at  | datetime  | not null                                 |
+| updated_at  | datetime  | not null                                 |
 
+- has_many `:song_id`
+- belongs_to `:user_id`
+- Index `song_id`, `user_id` unique
 
+### Comments
+| column name | data type | details                                |
+|-------------|-----------|----------------------------------------|
+| id          | integer   | not null, indexed, unique, primary key |
+| user_id     | integer   | not null, indexed, unique, foreign key |
+| song_id     | integer   | not null, indexed, unique, foreign key |
+| body        | text      | not null                               |
+| created_at  | datetime  | not null                               |
+| updated_at  | datetime  | not null                               |
+
+- belongs to `:user :song`
+- index `user_id`, `song_id` and unique 
+
+### Followers
+| column name | data type | details                                |
+|-------------|-----------|----------------------------------------|
+| id          | integer   | not null, primary id                   |
+| artist_id   | integer   | not null, indexed, unique, foreign key |
+| created_at  | datetime  | not null                               |
+| updated_at  | datetime  | not null                               |
+
+- belongs_to `:artist_id`
+- index `artist_id` unique
+
+### Likes
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| id           | integer   | not null, primary key          |
+| artist_id    | integer   | not null, indexed, foreign key |
+| song_id      | integer   | not null, indexed, foreign key |
+| liked        | boolean   | not null                       |
+| like counter | float     | not null                       |
+| created_at   | datetime  | not null                       |
+| updated_at   | datetime  | not null                       |
+
+- belongs_to `:artist_id` `:song_id`
+- index `artist_id`, `song_id` unique
