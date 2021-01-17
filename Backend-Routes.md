@@ -36,3 +36,6 @@
 - `DELETE /api/songs/song_id/like` - deletes a like (unlike)
 
 
+
+// Unsure where the login would go in frontend or backend routes (login will be a modal on the landing page)
+
