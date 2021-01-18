@@ -6,12 +6,17 @@
 | id              | integer  | not null, primary key     |
 | username        | string   | not null, indexed, unique |
 | email           | string   | not null, indexed, unique |
+| age             | integer  | not null, indexed         |
+| gender          | string   | not null                  |
+| display_name    | string   | not null                  |
 | session_token   | string   | not null, indexed, unique |
 | password_digest | string   | not null                  |
 | created_at      | datetime | not null                  |
 | updated_at      | datetime | not null                  |
 
-- index on `username, email, session_token, unique: true`
+
+- index on `username, email, session_token, age, display_name`
+- unique on `username, email, session_token, unique: true`
 - has_many `:songs`,`:comments`,`:likes`,`:playlist`
 
 ### Songs
@@ -21,8 +26,6 @@
 | title       | string    | not null                               |
 | artist_id   | integer   | not null, indexed, unique, foreign key |
 | description | text      | optional                               |
-| artist_name | string    | not null                               |
-| length      | float     | not null                               |
 | created_at  | datetime  | not null                               |
 | updated_at  | datetime  | not null                               |
 
@@ -60,6 +63,7 @@
 | column name | data type | details                                |
 |-------------|-----------|----------------------------------------|
 | id          | integer   | not null, primary id                   |
+| user_id     | integer   | not null, indexed, foreign key         | 
 | artist_id   | integer   | not null, indexed, unique, foreign key |
 | created_at  | datetime  | not null                               |
 | updated_at  | datetime  | not null                               |
@@ -73,10 +77,14 @@
 | id           | integer   | not null, primary key          |
 | artist_id    | integer   | not null, indexed, foreign key |
 | song_id      | integer   | not null, indexed, foreign key |
-| liked        | boolean   | not null                       |
-| like counter | float     | not null                       |
 | created_at   | datetime  | not null                       |
 | updated_at   | datetime  | not null                       |
 
 - belongs_to `:artist_id` `:song_id`
 - index `artist_id`, `song_id` unique
+
+
+// artist name will be taken from an association 
+// song length will be taken from the attached file
+// song liker will be done by a query
+// song liked will be track if it exists than its liked if not than its not liked 
