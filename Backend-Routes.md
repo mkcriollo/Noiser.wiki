@@ -7,8 +7,8 @@
 
 ### Followers
 
-- `POST /api/users/:id/follow_id` - User follows other user
-- `DELETE /api/users/:id/follow_id` - User unfollows user 
+- `POST /api/users/:id/followers` - User follows other user
+- `DELETE /api/users/:id/followers` - User unfollows user 
 
 ### Songs
 
@@ -24,18 +24,26 @@
 - `POST /api/playlists` - create playlist
 - `DELETE /api/playlists/id` - deletes a playlist
 - `PATCH /api/playlists/id` - edit a playlist
+- `POST /api/playlist/id/song_id` - add a song to the playlist 
+- `DELETE /api/playlist/id/song_id` -delete a song from the playlist
 
 ### Comments
-- `GET /api/songs/song_id/comments` - get all comments under a song
 - `POST /api/songs/song_id/comments` - will create a new comment 
-- `DELETE /api/songs/song_id/comments/id - delete specific comment 
+- `DELETE /api/songs/song_id/comments/id` - delete specific comment 
 
 ### Likes
 
 - `POST /api/songs/song_id/like` - like a song 
 - `DELETE /api/songs/song_id/like` - deletes a like (unlike)
 
+### Session
+
+- `POST /api/session/login` - logs in the user
+- `DELETE /api/session/logouts` - logs a user out 
+
 
 
 // Unsure where the login would go in frontend or backend routes (login will be a modal on the landing page)
+// all comments will just appear when the song is render 
+
 
