@@ -47,29 +47,31 @@
 - Index `song_id`, `user_id` unique
 
 ### Comments
-| column name | data type | details                                |
-|-------------|-----------|----------------------------------------|
-| id          | integer   | not null, indexed, unique, primary key |
-| user_id     | integer   | not null, indexed, unique, foreign key |
-| song_id     | integer   | not null, indexed, unique, foreign key |
-| body        | text      | not null                               |
-| created_at  | datetime  | not null                               |
-| updated_at  | datetime  | not null                               |
+| column name       | data      | details               |
+|-------------------|-----------|-----------------------|
+| id                | integer   | not null, primary key |
+| parent_comment_id | integer   | optional              |
+| commenter_id      | integer   | not null              |
+| song_id           | integer   | not null foreign key  |
+| body              | text      | not null              |
+| created_at        | datetime  | not null              |
+| updated_at        | datetime  | not null              |
 
-- belongs to `:user :song`
-- index `user_id`, `song_id` and unique 
+- `song_id` for Songs
+- `commenter_id` for User
+-  index `parent_comment_id`, `song_id` 
 
 ### Followers
-| column name | data type | details                                |
-|-------------|-----------|----------------------------------------|
-| id          | integer   | not null, primary id                   |
-| user_id     | integer   | not null, indexed, foreign key         | 
-| artist_id   | integer   | not null, indexed, unique, foreign key |
-| created_at  | datetime  | not null                               |
-| updated_at  | datetime  | not null                               |
+| column name | data     | details                       |
+|-------------|----------|-------------------------------|
+| id          | integer  | not null, primary key         |
+| followee_id | integer  | not null, indexed,foreign_key |
+| follower_id | integer  | not null, indexed,foreign_key |
+| created_at  | datetime | not null                      |
+| updated_at  | datetime | not null                      |
 
-- belongs_to `:artist_id`
-- index `artist_id` unique
+- `followee.id` and `follower_id` are User
+- index `followee_id, follower_id` unique
 
 ### Likes
 | column name  | data type | details                        |
