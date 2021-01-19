@@ -25,6 +25,7 @@
 | id          | integer   | not null, indexed, unique, primary key |
 | title       | string    | not null                               |
 | artist_id   | integer   | not null, indexed, unique, foreign key |
+| song_id     | integer   | not null,indexed, unique, foreign_key  |
 | description | text      | optional                               |
 | created_at  | datetime  | not null                               |
 | updated_at  | datetime  | not null                               |
